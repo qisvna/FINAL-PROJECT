@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVReady</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== Icon library (used everywhere with <use href="#i-name">) ===== -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-learn" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+      <symbol id="i-costs" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+      <symbol id="i-ar" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+      <symbol id="i-profile" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M7 21h10"/><path d="M3 7h18"/><path d="M6 7l-3 7a3 3 0 0 0 6 0z"/><path d="M18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-1.1 1.2C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98 1.1 1.2C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></symbol>
+      <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    </svg>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <!-- ===== 1. Splash ===== -->
+    <section id="splash" class="screen active">
+      <div class="splash-art art">
+        <svg class="icon fallback"><use href="#i-car"/></svg>
+        <img src="images/car.png" alt="">
+      </div>
+      <h1>EV<span>Ready</span></h1>
+      <p data-i18n="tagline">Learn · Compare · Drive Green</p>
+      <div class="loader"><span></span></div>
+    </section>
+
+    <!-- ===== 2. Onboarding (2 intro slides + name) ===== -->
+    <section id="onboarding" class="screen">
+      <button id="skipBtn" class="skip" data-i18n="skip">Skip</button>
+      <div class="slides">
+        <div class="slide active">
+          <div class="illustration art">
+            <svg class="icon fallback"><use href="#i-plug"/></svg>
+            <img src="images/charger.png" alt="">
+          </div>
+          <h2 data-i18n="ob1t">Learn the Basics of EV Charging</h2>
+          <p data-i18n="ob1p">Understand how EV charging works, easily!</p>
+        </div>
+        <div class="slide">
+          <div class="illustration art">
+            <svg class="icon fallback"><use href="#i-scale"/></svg>
+            <img src="images/scales.png" alt="">
+          </div>
+          <h2 data-i18n="ob2t">Compare Costs with Confidence</h2>
+          <p data-i18n="ob2p">See how an EV stacks up against a petrol car.</p>
+        </div>
+        <div class="slide">
+          <div class="illustration art">
+            <svg class="icon fallback"><use href="#i-profile"/></svg>
+          </div>
+          <h2 data-i18n="ob3t">What's your name?</h2>
+          <input type="text" id="nameInput" data-i18n-ph="namePh" placeholder="Type your name" maxlength="20" autocomplete="off">
+          <p id="nameError" class="error"></p>
+        </div>
+      </div>
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <button id="nextBtn" class="primary"><span id="nextLabel">Next</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+    </section>
+
+    <!-- ===== 3. Home ===== -->
+    <section id="home" class="screen sub-screen has-nav">
+      <div class="hero">
+        <h2 id="greeting">Good morning!</h2>
+        <p data-i18n="hdrSub">Drive smarter. Go greener.</p>
+      </div>
+      <div class="content pull-up">
+        <div class="card continue" data-action="continue">
+          <div class="continue-text">
+            <small data-i18n="contLearn">Continue Learning</small>
+            <h3 id="continueTitle"></h3>
+            <span id="continueMeta"></span>
+          </div>
+          <div class="status"><svg class="icon fill"><use href="#i-play"/></svg></div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><svg class="icon"><use href="#i-bulb"/></svg></div>
+          <div class="tip-text">
+            <small data-i18n="dailyTip">Daily EV Tip</small>
+            <p id="tipText"></p>
+          </div>
+        </div>
+        <div class="tiles">
+          <button class="tile" data-target="lessons"><svg class="icon"><use href="#i-learn"/></svg><span data-i18n="tLearn">Lessons</span></button>
+          <button class="tile" data-target="cost"><svg class="icon"><use href="#i-costs"/></svg><span data-i18n="tCost">Compare Costs</span></button>
+          <button class="tile" data-target="ar"><svg class="icon"><use href="#i-ar"/></svg><span data-i18n="tAR">Try AR at Home</span></button>
+        </div>
+        <h3 class="section-title" data-i18n="exploreTitle">Explore</h3>
+        <div class="explore-list">
+          <button class="explore-card" data-target="explore">
+            <span class="ex-icon"><svg class="icon"><use href="#i-car"/></svg></span>
+            <span class="ex-text"><strong data-i18n="exEvTitle">Explore the EV</strong><small data-i18n="exEvSub">Tap the parts to learn more</small></span>
+            <svg class="icon chev"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="explore-card" data-target="battery">
+            <span class="ex-icon"><svg class="icon"><use href="#i-battery"/></svg></span>
+            <span class="ex-text"><strong data-i18n="exBatTitle">Inside the Battery</strong><small data-i18n="exBatSub">See how energy moves</small></span>
+            <svg class="icon chev"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="explore-card" data-target="charging">
+            <span class="ex-icon"><svg class="icon"><use href="#i-plug"/></svg></span>
+            <span class="ex-text"><strong data-i18n="exChTitle">How Charging Works</strong><small data-i18n="exChSub">Animated, step by step</small></span>
+            <svg class="icon chev"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="explore-card" data-target="estimator">
+            <span class="ex-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+            <span class="ex-text"><strong data-i18n="exTimeTitle">Charging Time Estimator</strong><small data-i18n="exTimeSub">Pick a charger and watch it fill</small></span>
+            <svg class="icon chev"><use href="#i-chevron"/></svg>
+          </button>
+          <a class="explore-card" href="https://www.google.com/maps/search/EV+charging+stations+near+me" target="_blank" rel="noopener">
+            <span class="ex-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+            <span class="ex-text"><strong data-i18n="exFindTitle">Find Chargers Nearby</strong><small data-i18n="exFindSub">Opens Google Maps</small></span>
+            <svg class="icon chev"><use href="#i-chevron"/></svg>
+          </a>
+        </div>
+        <div class="card quiz-banner" data-action="quiz">
+          <div>
+            <h3 data-i18n="takeQuiz">Take a Quiz</h3>
+            <span data-i18n="testKnow">Test your knowledge!</span>
+          </div>
+          <svg class="icon"><use href="#i-arrow"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Lessons list ===== -->
+    <section id="lessons" class="screen sub-screen has-nav">
+      <div class="hero">
+        <h2 data-i18n="lessonsTitle">EV Charging Basics</h2>
+        <p data-i18n="lessonsSub">Learn step by step</p>
+      </div>
+      <div class="content pull-up">
+        <div id="lessonList" class="lesson-list"></div>
+        <div class="card unlock" id="unlockCard" data-action="quiz">
+          <div class="unlock-icon"><svg class="icon"><use href="#i-trophy"/></svg></div>
+          <div class="unlock-text">
+            <strong id="unlockText"></strong>
+            <div class="bar"><span id="unlockBar"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Lesson detail ===== -->
+    <section id="lessonDetail" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="lessonBar">Lesson</h3>
+        <span class="count" id="lessonCount"></span>
+      </div>
+      <div class="content">
+        <div class="video-box">
+          <video id="lessonVideo" controls playsinline preload="metadata"></video>
+          <div class="video-missing hidden" id="videoMissing">
+            <svg class="icon fill"><use href="#i-play"/></svg>
+            <span id="videoMissingText">Video coming soon</span>
+          </div>
+        </div>
+        <div class="segmented">
+          <button class="seg active" data-tab="about" data-i18n="about">About</button>
+          <button class="seg" data-tab="takeaways" data-i18n="takeaways">Key Takeaways</button>
+        </div>
+        <div id="tabAbout">
+          <h3 class="q" id="lessonTitle"></h3>
+          <p class="lesson-text" id="lessonText"></p>
+        </div>
+        <ul id="tabTake" class="take-list hidden"></ul>
+        <button class="primary" id="completeBtn"><span data-i18n="completeNext">Complete &amp; Next</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ===== 6. Cost comparison + charging cost calculator ===== -->
+    <section id="cost" class="screen sub-screen has-nav">
+      <div class="topbar">
+        <span class="spacer"></span>
+        <h3 data-i18n="costTitle">Cost Comparison</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="segmented">
+          <button class="seg active" data-period="month" data-i18n="monthly">Monthly</button>
+          <button class="seg" data-period="year" data-i18n="yearly">Yearly</button>
+        </div>
+        <div class="pickers">
+          <label class="picker"><span data-i18n="evModel">EV model</span><select id="evSelect"></select></label>
+          <label class="picker"><span data-i18n="petrolModel">Petrol car</span><select id="petrolSelect"></select></label>
+        </div>
+        <div class="compare">
+          <div class="cmp-card">
+            <div class="cmp-art art"><svg class="icon fallback"><use href="#i-plug"/></svg><img src="images/ev.png" alt=""></div>
+            <small id="evNameLbl"></small>
+            <strong id="evCost"></strong>
+          </div>
+          <div class="cmp-card">
+            <div class="cmp-art art"><svg class="icon fallback"><use href="#i-car"/></svg><img src="images/petrol.png" alt=""></div>
+            <small id="petrolNameLbl"></small>
+            <strong id="petrolCost"></strong>
+          </div>
+        </div>
+        <div class="card static range-box">
+          <div class="slider-row">
+            <label for="kmRange"><span data-i18n="distance">Distance per month</span><b id="kmValue"></b></label>
+            <input type="range" id="kmRange" min="500" max="3000" step="100" value="1500">
+          </div>
+          <div class="slider-row">
+            <label for="rateRange"><span data-i18n="elecRate">Electricity rate</span><b id="rateValue"></b></label>
+            <input type="range" id="rateRange" min="0.2" max="1.5" step="0.05" value="0.5">
+          </div>
+          <div class="slider-row">
+            <label for="battRange"><span data-i18n="battSize">Battery size</span><b id="battValue"></b></label>
+            <input type="range" id="battRange" min="20" max="100" step="1" value="60">
+          </div>
+        </div>
+        <div class="save-card">
+          <svg class="icon"><use href="#i-plug"/></svg>
+          <span id="saveMsg"></span>
+        </div>
+        <div class="stats">
+          <div class="stat"><small data-i18n="fullCharge">Full charge</small><strong id="fullCost"></strong></div>
+          <div class="stat"><small data-i18n="rangeLabel">Range</small><strong id="rangeKm"></strong></div>
+        </div>
+        <h3 class="q" data-i18n="per100">Cost per 100 km</h3>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-top"><span id="barEvName"></span><b id="barEvVal"></b></div>
+            <div class="bar"><span id="barEv"></span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-top"><span id="barPetrolName"></span><b id="barPetrolVal"></b></div>
+            <div class="bar"><span id="barPetrol"></span></div>
+          </div>
+        </div>
+        <p class="note" id="rateNote"></p>
+        <p class="note" data-i18n="estimate">Estimates based on sample rates.</p>
+      </div>
+    </section>
+
+    <!-- ===== 7. AR (3D model + hotspots linked to lessons) ===== -->
+    <section id="ar" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="arTitle">Try at Home (AR)</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <p class="ar-hint" data-i18n="arHint">Point your camera at a flat surface to place the 3D EV.</p>
+        <div class="ar-wrap">
+          <model-viewer id="arViewer" src="models/ev.glb" alt="3D EV car" ar ar-modes="scene-viewer webxr quick-look" camera-controls auto-rotate shadow-intensity="1">
+            <button slot="ar-button" class="primary ar-btn"><span data-i18n="arBtn">View in your space</span></button>
+          </model-viewer>
+          <div class="ar-missing hidden" id="arMissing" data-i18n="arMissing">3D model not found. Add your file as models/ev.glb</div>
+        </div>
+        <p class="ar-hint small" data-i18n="hsHint">Tap a hotspot on the car, or pick one below.</p>
+        <div class="chips" id="hsChips"></div>
+      </div>
+    </section>
+
+    <!-- ===== 8. Quiz ===== -->
+    <section id="quiz" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="quizTitle">Quiz Time</h3>
+        <span class="count" id="quizCount">1/5</span>
+      </div>
+      <div class="content">
+        <div class="bar big"><span id="quizBar"></span></div>
+        <h3 class="q" id="quizQuestion"></h3>
+        <div class="options" id="quizOptions"></div>
+        <div id="quizFeedback" class="feedback hidden"></div>
+        <button class="primary" id="quizNext" disabled><span id="quizNextLabel">Next</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ===== 9. Quiz result ===== -->
+    <section id="result" class="screen">
+      <div class="trophy art">
+        <svg class="icon fallback"><use href="#i-trophy"/></svg>
+        <img src="images/trophy.png" alt="">
+      </div>
+      <h2 data-i18n="quizDone">Quiz Completed!</h2>
+      <p data-i18n="youScored">You scored</p>
+      <div class="score" id="scoreText"></div>
+      <p id="scoreMsg"></p>
+      <div class="result-btns">
+        <button class="btn-soft hidden" id="certBtn" data-action="certificate" data-i18n="getCert">Get Certificate</button>
+        <button class="btn-soft" data-target="review" data-i18n="reviewAns">Review Answers</button>
+        <button class="btn-outline" data-target="home" data-root data-i18n="backHome">Back to Home</button>
+      </div>
+    </section>
+
+    <section id="review" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="reviewAns">Review Answers</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content" id="reviewList"></div>
+    </section>
+
+    <!-- ===== 10. Profile ===== -->
+    <section id="profile" class="screen sub-screen has-nav">
+      <div class="topbar">
+        <span class="spacer"></span>
+        <h3 data-i18n="profileTitle">Profile</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="profile-head">
+          <div class="avatar"><svg class="icon"><use href="#i-profile"/></svg></div>
+          <h3 id="profName"></h3>
+          <small id="profLevel"></small>
+        </div>
+        <div class="card static progress-card">
+          <div class="progress-top">
+            <span data-i18n="progress">Progress</span>
+            <strong id="profPct">0%</strong>
+          </div>
+          <div class="bar"><span id="profBar"></span></div>
+          <small id="profBest"></small>
+        </div>
+        <div class="rows">
+          <button class="row" data-target="lessons"><svg class="icon"><use href="#i-costs"/></svg><span class="grow" data-i18n="myProgress">My Progress</span><svg class="icon chev"><use href="#i-chevron"/></svg></button>
+          <button class="row" data-action="certificate"><svg class="icon"><use href="#i-trophy"/></svg><span class="grow" data-i18n="myCert">My Certificate</span><svg class="icon chev"><use href="#i-chevron"/></svg></button>
+          <button class="row" data-target="settings"><svg class="icon"><use href="#i-settings"/></svg><span class="grow" data-i18n="settings">Settings</span><svg class="icon chev"><use href="#i-chevron"/></svg></button>
+          <button class="row" data-toast="aboutMsg"><svg class="icon"><use href="#i-info"/></svg><span class="grow" data-i18n="aboutApp">About EVReady</span><svg class="icon chev"><use href="#i-chevron"/></svg></button>
+          <button class="row" data-toast="helpMsg"><svg class="icon"><use href="#i-help"/></svg><span class="grow" data-i18n="help">Help &amp; Support</span><svg class="icon chev"><use href="#i-chevron"/></svg></button>
+          <button class="row danger" data-action="logout"><svg class="icon"><use href="#i-logout"/></svg><span class="grow" data-i18n="logout">Log Out</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 11. Settings ===== -->
+    <section id="settings" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="settingsTitle">Settings</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="rows">
+          <label class="row"><svg class="icon"><use href="#i-moon"/></svg><span class="grow" data-i18n="dark">Dark Mode</span><span class="switch"><input type="checkbox" id="darkToggle"><i></i></span></label>
+          <label class="row"><svg class="icon"><use href="#i-bell"/></svg><span class="grow" data-i18n="notif">Notifications</span><span class="switch"><input type="checkbox" id="notifToggle"><i></i></span></label>
+          <label class="row"><svg class="icon"><use href="#i-volume"/></svg><span class="grow" data-i18n="sound">Sound Effects</span><span class="switch"><input type="checkbox" id="soundToggle"><i></i></span></label>
+          <button class="row" data-target="language"><svg class="icon"><use href="#i-globe"/></svg><span class="grow" data-i18n="language">Language</span><span class="value" id="langName">English</span><svg class="icon chev"><use href="#i-chevron"/></svg></button>
+          <div class="row static"><svg class="icon"><use href="#i-info"/></svg><span class="grow" data-i18n="appVersion">App Version</span><span class="value">v1.0.0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 12. Language ===== -->
+    <section id="language" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="languageTitle">Select Language</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="rows">
+          <button class="row lang-opt" data-lang="en"><span class="radio"><svg class="icon"><use href="#i-check"/></svg></span><span class="grow">English</span></button>
+          <button class="row lang-opt" data-lang="ms"><span class="radio"><svg class="icon"><use href="#i-check"/></svg></span><span class="grow">Bahasa Melayu</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Explore the EV (tap the parts) ===== -->
+    <section id="explore" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="exEvTitle">Explore the EV</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <p class="hint" data-i18n="partsHint">Tap a glowing dot to learn about that part.</p>
+        <div class="car-stage">
+          <svg class="car-svg" viewBox="0 0 370 170" role="img" aria-label="Cutaway view of an electric car">
+            <ellipse class="ground" cx="185" cy="152" rx="150" ry="7"/>
+            <path class="car-body" d="M24 124 L24 108 Q24 98 38 95 L84 86 Q104 56 136 50 L222 50 Q254 52 276 82 L326 92 Q346 96 346 112 L346 124 Z"/>
+            <path class="car-glass" d="M100 84 Q114 60 138 58 L172 58 L172 84 Z"/>
+            <path class="car-glass" d="M182 58 L220 58 Q240 60 256 84 L182 84 Z"/>
+            <circle class="wheel" cx="90" cy="126" r="22"/>
+            <circle class="wheel" cx="288" cy="126" r="22"/>
+            <path class="wire" d="M53 100 L128 99"/>
+            <path class="wire" d="M147 108 L147 114"/>
+            <path class="wire" d="M240 114 L240 106"/>
+            <path class="wire" d="M256 96 L288 96 L288 113"/>
+            <rect class="part" data-shape="battery" x="116" y="114" width="134" height="16" rx="5"/>
+            <path class="cells" d="M149 114 V130 M183 114 V130 M216 114 V130"/>
+            <rect class="part" data-shape="charger" x="128" y="88" width="38" height="20" rx="5"/>
+            <rect class="part" data-shape="inverter" x="222" y="86" width="34" height="20" rx="5"/>
+            <circle class="part" data-shape="motor" cx="288" cy="126" r="13"/>
+            <circle class="part" data-shape="port" cx="46" cy="100" r="7"/>
+          </svg>
+          <button class="hotspot" data-part="port" style="left:12.4%;top:58.8%" aria-label="Charging port"></button>
+          <button class="hotspot" data-part="charger" style="left:39.7%;top:57.6%" aria-label="Onboard charger"></button>
+          <button class="hotspot" data-part="battery" style="left:49.5%;top:71.8%" aria-label="Battery pack"></button>
+          <button class="hotspot" data-part="inverter" style="left:64.6%;top:56.5%" aria-label="Inverter"></button>
+          <button class="hotspot" data-part="motor" style="left:77.8%;top:74.1%" aria-label="Electric motor"></button>
+        </div>
+        <div class="info-card" id="partCard">
+          <h3 id="partName"></h3>
+          <p id="partText"></p>
+          <div class="fact"><strong data-i18n="didYouKnow">Good to know</strong><span id="partFact"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Inside the battery (motion graphic) ===== -->
+    <section id="battery" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="exBatTitle">Inside the Battery</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="segmented">
+          <button class="seg active" data-bat="charge" data-i18n="batCharging">Charging</button>
+          <button class="seg" data-bat="drive" data-i18n="batDriving">Driving</button>
+          <button class="seg" data-bat="brake" data-i18n="batBraking">Braking</button>
+        </div>
+        <div class="bat-stage">
+          <svg id="batSvg" class="mode-charge" viewBox="0 0 340 200" role="img" aria-label="Animated battery showing energy flow">
+            <defs>
+              <linearGradient id="batGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7FE0C6"/>
+                <stop offset="1" stop-color="#0BA896"/>
+              </linearGradient>
+              <clipPath id="batClip"><rect x="104" y="58" width="132" height="84" rx="8"/></clipPath>
+            </defs>
+            <circle class="node" cx="34" cy="100" r="22"/>
+            <use class="node-icon" href="#i-plug" x="22" y="88" width="24" height="24"/>
+            <text class="svg-label" x="34" y="144" text-anchor="middle" data-i18n="batCharger">Charger</text>
+            <circle class="node" cx="306" cy="100" r="22"/>
+            <use class="node-icon" href="#i-settings" x="294" y="88" width="24" height="24"/>
+            <text class="svg-label" x="306" y="144" text-anchor="middle" data-i18n="batMotor">Motor</text>
+            <path id="flowIn" class="flow" d="M58 100 H96"/>
+            <path id="flowOut" class="flow" d="M244 100 H282"/>
+            <rect class="bat-term" x="152" y="38" width="36" height="12" rx="3"/>
+            <rect class="bat-body" x="96" y="50" width="148" height="100" rx="14"/>
+            <g clip-path="url(#batClip)"><rect id="batFill" x="104" y="100" width="132" height="42"/></g>
+            <path class="bat-grid" d="M148 58 V142 M192 58 V142 M104 100 H236"/>
+            <text id="batPct" class="bat-pct" x="170" y="109" text-anchor="middle">50%</text>
+          </svg>
+        </div>
+        <div class="info-card" id="batCard">
+          <h3 id="batTitle"></h3>
+          <p id="batText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How charging works (animated steps) ===== -->
+    <section id="charging" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="exChTitle">How Charging Works</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="charge-stage">
+          <svg id="chargeSvg" class="step-1" viewBox="0 0 340 190" role="img" aria-label="Animated EV charging steps">
+            <ellipse class="ground" cx="170" cy="170" rx="150" ry="6"/>
+            <rect class="chg-body" x="14" y="38" width="58" height="124" rx="10"/>
+            <rect class="chg-screen" x="26" y="52" width="34" height="26" rx="5"/>
+            <polygon class="chg-bolt" points="46 56 36 68 43 68 40 76 52 63 45 63"/>
+            <circle class="chg-socket" cx="64" cy="112" r="5"/>
+            <rect class="car-main" x="200" y="100" width="132" height="40" rx="14"/>
+            <path class="car-top" d="M226 100 Q232 74 256 72 L290 72 Q310 74 316 100 Z"/>
+            <circle class="car-wheel" cx="236" cy="142" r="13"/>
+            <circle class="car-wheel" cx="300" cy="142" r="13"/>
+            <rect class="car-bat" x="232" y="116" width="76" height="12" rx="4"/>
+            <rect id="carFill" x="232" y="116" width="76" height="12" rx="4"/>
+            <circle class="car-port" cx="204" cy="112" r="5"/>
+            <path id="cable" pathLength="100" d="M64 112 C92 170, 170 170, 204 112"/>
+            <path class="sig-a" pathLength="100" d="M64 112 C92 170, 170 170, 204 112"/>
+            <path class="sig-b" pathLength="100" d="M64 112 C92 170, 170 170, 204 112"/>
+            <path class="cable-energy" pathLength="100" d="M64 112 C92 170, 170 170, 204 112"/>
+            <g class="badge"><circle cx="132" cy="134" r="14"/><polyline points="125 134 130 139 140 128"/></g>
+          </svg>
+        </div>
+        <div class="step-dots" id="stepDots"></div>
+        <div class="info-card" id="stepCard">
+          <small id="stepNum"></small>
+          <h3 id="stepTitle"></h3>
+          <p id="stepText"></p>
+        </div>
+        <div class="step-btns">
+          <button class="ghost" id="stepPrev"></button>
+          <button class="primary" id="stepNext"><span id="stepNextLabel"></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Charging time estimator ===== -->
+    <section id="estimator" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="exTimeTitle">Charging Time Estimator</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="segmented">
+          <button class="seg active" data-charger="7" data-i18n="chHome">Home AC</button>
+          <button class="seg" data-charger="11" data-i18n="chPublic">Public AC</button>
+          <button class="seg" data-charger="100" data-i18n="chDC">DC Fast</button>
+        </div>
+        <div class="est-stage">
+          <div class="est-battery">
+            <div class="est-fill" id="estFill"></div>
+            <span id="estPct">20%</span>
+          </div>
+          <div class="est-time">
+            <small data-i18n="timeNeeded">Estimated time</small>
+            <strong id="estTime"></strong>
+            <span id="estMeta"></span>
+          </div>
+        </div>
+        <div class="card static range-box">
+          <div class="slider-row">
+            <label for="estBatt"><span data-i18n="battSize">Battery size</span><b id="estBattValue"></b></label>
+            <input type="range" id="estBatt" min="20" max="100" step="1" value="60">
+          </div>
+          <div class="slider-row">
+            <label for="estStart"><span data-i18n="startPct">Start level</span><b id="estStartValue"></b></label>
+            <input type="range" id="estStart" min="0" max="95" step="5" value="20">
+          </div>
+          <div class="slider-row">
+            <label for="estTarget"><span data-i18n="targetPct">Target level</span><b id="estTargetValue"></b></label>
+            <input type="range" id="estTarget" min="5" max="100" step="5" value="80">
+          </div>
+        </div>
+        <button class="primary" id="estGo"><span id="estGoLabel"></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        <p class="note" data-i18n="estNote">Estimate only. Real charging slows near full and depends on your car.</p>
+      </div>
+    </section>
+
+    <!-- ===== Completion certificate ===== -->
+    <section id="certificate" class="screen sub-screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+        <h3 data-i18n="myCert">My Certificate</h3>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="cert">
+          <div class="cert-badge"><svg class="icon"><use href="#i-trophy"/></svg></div>
+          <small class="cert-kicker" data-i18n="certKicker">Certificate of Completion</small>
+          <h2 data-i18n="certCertified">EVReady Certified</h2>
+          <p class="cert-line" data-i18n="certThat">This certifies that</p>
+          <div class="cert-name" id="certName"></div>
+          <p class="cert-line" data-i18n="certDone">has completed the EV Charging Basics course</p>
+          <div class="cert-meta">
+            <div><small data-i18n="certDate">Date</small><b id="certDate"></b></div>
+            <div><small data-i18n="certScore">Quiz score</small><b id="certScore"></b></div>
+          </div>
+          <div class="cert-sign">EVReady</div>
+        </div>
+        <button class="primary" id="certPrint"><span data-i18n="certPrint">Save as PDF / Print</span></button>
+      </div>
+    </section>
+
+    <!-- ===== Bottom navigation ===== -->
+    <nav id="bottomNav" class="nav">
+      <button data-target="home"><svg class="icon"><use href="#i-home"/></svg><span data-i18n="navHome">Home</span></button>
+      <button data-target="lessons"><svg class="icon"><use href="#i-learn"/></svg><span data-i18n="navLearn">Learn</span></button>
+      <button data-target="cost"><svg class="icon"><use href="#i-costs"/></svg><span data-i18n="navCosts">Costs</span></button>
+      <button data-target="ar"><svg class="icon"><use href="#i-ar"/></svg><span data-i18n="navAR">AR</span></button>
+      <button data-target="profile"><svg class="icon"><use href="#i-profile"/></svg><span data-i18n="navProfile">Profile</span></button>
+    </nav>
+
+    <!-- ===== AR hotspot sheet ===== -->
+    <div id="hsModal" class="modal hidden">
+      <div class="sheet">
+        <h3 id="hsTitle"></h3>
+        <p id="hsText"></p>
+        <div class="sheet-btns">
+          <button class="ghost" id="hsClose" data-i18n="close">Close</button>
+          <button class="primary" id="hsOpen"><span id="hsOpenLabel"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Log out confirmation ===== -->
+    <div id="modal" class="modal hidden">
+      <div class="sheet">
+        <h3 data-i18n="logoutTitle">Log out?</h3>
+        <p data-i18n="logoutText">Your name and progress will be cleared.</p>
+        <div class="sheet-btns">
+          <button class="ghost" id="modalCancel" data-i18n="cancel">Cancel</button>
+          <button class="primary" id="modalOk" data-i18n="confirmLogout">Log Out</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
